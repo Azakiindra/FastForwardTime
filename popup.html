@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FastForward Timer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 19 22 12 13 5 13 19"></polygon>
+          <polygon points="2 19 11 12 2 5 2 19"></polygon>
+        </svg>
+      </div>
+      <span class="brand-name">FastForward Timer</span>
+    </div>
+
+    <div class="topbar-right">
+      <div class="pill-switch" id="powerPill" role="group" aria-label="Extension Status">
+        <button type="button" class="pill-opt" data-power="on">ON</button>
+        <button type="button" class="pill-opt" data-power="off">OFF</button>
+      </div>
+      <span class="status-dot-pill" id="statusBadge">Active</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="card">
+      <div class="card-head">
+        <span class="section-title">Timer Speed</span>
+        <span class="info-hint" title="Speeds up setInterval, setTimeout, and page clocks">ⓘ</span>
+      </div>
+      <div class="segmented" id="multiplierGroup" role="group" aria-label="Timer Speed">
+        <button type="button" class="seg-btn" data-val="2">2x</button>
+        <button type="button" class="seg-btn" data-val="5">5x</button>
+        <button type="button" class="seg-btn" data-val="10">10x</button>
+        <button type="button" class="seg-btn" data-val="0">Instant</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="section-title">Operation Mode</span>
+        <span class="caption" id="modeDesc">Whitelisted sites only</span>
+      </div>
+      <div class="segmented segmented-2" id="modeGroup" role="group" aria-label="Operation Mode">
+        <button type="button" class="seg-btn" data-mode="whitelist">Whitelist</button>
+        <button type="button" class="seg-btn" data-mode="aggressive">Aggressive</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="siteActivePanel" class="site-panel">
+        <div class="site-meta">
+          <span class="caption">Current site</span>
+          <span class="hostname" id="currentHost">-</span>
+        </div>
+        <button type="button" class="ghost-btn" id="siteActionBtn">Add to Whitelist</button>
+      </div>
+
+      <div id="siteEmptyState" class="empty-state hidden">
+        <svg class="empty-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+        <span class="caption">System pages cannot be modified</span>
+      </div>
+    </section>
+
+    <section class="card toggles-card">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="body-label">Accelerate Clock (Date.now)</div>
+          <div class="caption">For timestamp &amp; animation-based timers</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="scaleClockToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="body-label">Accelerate Video Ads</div>
+          <div class="caption">Speed up &amp; mute pre-roll ad players</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="videoAdsToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="body-label">Auto-Click Skip / Close</div>
+          <div class="caption">Click automatically once enabled</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoClickToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="caption">Timers accelerated today</span>
+    <span class="stat-value" id="statsCount">0</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
