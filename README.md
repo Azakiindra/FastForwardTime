@@ -2,6 +2,12 @@
 
 A Manifest V3 Chrome extension that speeds up webpage countdown timers, page clocks, and pre-roll video ads with per-site controls.
 
+## Demo
+
+![FastForward Timer demo 1](./5cf968a1-21c6-456f-a546-9e2a246fe39d.gif)
+
+![FastForward Timer demo 2](./d7ea3537-b53b-49bf-a21f-674369d40f78.gif)
+
 ## Features
 
 - Speed multipliers: `2x`, `5x`, `10x`, and `Instant` (`50x` for timers and clocks, capped at `16x` for HTML5 video playback).
